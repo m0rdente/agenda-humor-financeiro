@@ -171,13 +171,3 @@ O endpoint `POST /orcamentos/{id}/verificar-alerta` foi pensado para ser
 chamado por um job agendado (cron) após cada transação nova, ou
 periodicamente. Ele decide se deve alertar (aviso no percentual configurado
 ou estouro nos 100%) e nunca duplica o mesmo tipo de alerta no mesmo mês.
-
-## Próximos passos sugeridos
-
-- Endpoint de exportação (CSV/PDF) do histórico de gastos e humor
-- Push notification via PWA como canal de alerta adicional (mais confiável
-  e gratuito do que SMS de verdade)
-- "Score de impulsividade": índice combinando humor + frequência de gastos
-  não planejados
-- Job agendado real (ex: APScheduler ou Celery) chamando o endpoint de
-  verificação de alerta automaticamente
