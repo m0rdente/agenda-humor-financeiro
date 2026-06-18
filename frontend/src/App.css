@@ -1,0 +1,733 @@
+/* ---------- Login ---------- */
+.login-page {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 14% 18%, rgba(95, 122, 104, 0.07), transparent 42%),
+    radial-gradient(circle at 86% 82%, rgba(168, 80, 60, 0.07), transparent 42%);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 380px;
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 36px 32px;
+}
+
+.login-eyebrow {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.login-card h1 {
+  font-size: 1.7rem;
+  margin-bottom: 8px;
+}
+
+.login-subtitle {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  margin: 0 0 24px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.login-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.login-form input {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.login-form input:focus {
+  border-color: var(--ink-soft);
+}
+
+.login-erro {
+  color: var(--rose);
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.login-troca-modo {
+  display: block;
+  margin: 18px auto 0;
+  background: none;
+  border: none;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* ---------- Botões ---------- */
+.botao-primario {
+  padding: 11px 18px;
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  border-radius: 9px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.botao-primario:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+.botao-primario:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.link-discreto {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--ink-soft);
+  font-size: 0.84rem;
+  text-decoration: underline;
+  cursor: pointer;
+  text-align: left;
+}
+
+/* ---------- Layout ---------- */
+.layout {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 28px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper-card);
+}
+
+.topo-marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--display-font);
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.topo-nav {
+  display: flex;
+  gap: 18px;
+  font-size: 0.88rem;
+}
+
+.topo-nav a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  padding: 4px 2px;
+  border-bottom: 2px solid transparent;
+}
+
+.topo-nav a.nav-ativo {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+.topo-usuario {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.conteudo {
+  flex: 1;
+  padding: 28px;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.grade-dashboard {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .grade-dashboard {
+    grid-template-columns: 1fr;
+  }
+}
+
+.coluna-principal,
+.coluna-lateral {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 20px 22px;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.card-header h3 {
+  font-size: 1.05rem;
+}
+
+.estado-vazio {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.erro-inline {
+  color: var(--rose);
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.erro-geral {
+  margin-bottom: 16px;
+}
+
+/* ---------- Mood logger ---------- */
+.periodo-seletor {
+  display: flex;
+  gap: 4px;
+  background: var(--paper-deep);
+  border-radius: 8px;
+  padding: 3px;
+}
+
+.periodo-seletor button {
+  border: none;
+  background: none;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.periodo-seletor .periodo-ativo {
+  background: var(--paper-card);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(27, 36, 48, 0.08);
+}
+
+.mood-botoes {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mood-botao {
+  flex: 1;
+  min-width: 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--cor-humor, var(--ink-soft));
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.mood-botao:hover:not(:disabled) {
+  background: var(--paper-deep);
+  transform: translateY(-1px);
+}
+
+.mood-botao:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.mood-botao span {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+.mood-confirmado {
+  position: absolute;
+  top: -8px;
+  right: -6px;
+  background: var(--sage);
+  color: var(--paper-card);
+  font-size: 0.62rem;
+  padding: 2px 6px;
+  border-radius: 999px;
+}
+
+/* ---------- Formulários ---------- */
+.transacao-form,
+.orcamento-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.transacao-form label,
+.orcamento-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.transacao-form input,
+.transacao-form select,
+.orcamento-form input {
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.linha-dupla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* ---------- Lista de transações ---------- */
+.lista-transacoes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lista-transacoes li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.lista-transacoes li:last-child {
+  border-bottom: none;
+}
+
+.lista-transacoes .meta {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+
+.lista-transacoes-direita {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.valor {
+  font-size: 0.92rem;
+}
+
+.botao-remover {
+  border: none;
+  background: none;
+  color: var(--ink-soft);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.botao-remover:hover {
+  background: var(--rose-bg);
+  color: var(--rose);
+}
+
+/* ---------- Gauge de orçamento ---------- */
+.status-pill {
+  font-size: 0.76rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+.gauge-trilho {
+  position: relative;
+  height: 10px;
+  background: var(--paper-deep);
+  border-radius: 999px;
+  overflow: visible;
+  margin: 6px 0 10px;
+}
+
+.gauge-preenchimento {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.gauge-marcador-aviso {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: var(--ink-soft);
+  opacity: 0.5;
+}
+
+.gauge-legenda {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+
+/* ---------- Chips de categoria ---------- */
+.categoria-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.categoria-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 6px 5px 12px;
+  background: var(--paper-deep);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.categoria-chip button {
+  border: none;
+  background: none;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 999px;
+}
+
+.categoria-chip button:hover:not(:disabled) {
+  background: var(--rose-bg);
+  color: var(--rose);
+}
+
+/* ---------- Agenda / calendário ---------- */
+.agenda-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.agenda-cabecalho h2 {
+  font-size: 1.3rem;
+}
+
+.agenda-navegacao {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.agenda-navegacao button[aria-label] {
+  border: 1px solid var(--line);
+  background: var(--paper-card);
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  color: var(--ink-soft);
+}
+
+.agenda-navegacao button[aria-label]:hover {
+  background: var(--paper-deep);
+}
+
+.agenda-export {
+  display: flex;
+  gap: 16px;
+  margin-left: auto;
+}
+
+.grade-agenda {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .grade-agenda {
+    grid-template-columns: 1fr;
+  }
+}
+
+.calendario-grid {
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 16px;
+}
+
+.calendario-cabecalho {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 6px;
+}
+
+.calendario-cabecalho span {
+  text-align: center;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  letter-spacing: 0.04em;
+}
+
+.calendario-semana {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.calendario-dia {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 3px;
+  padding: 6px 2px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: none;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.calendario-dia:hover:not(:disabled) {
+  background: var(--paper-deep);
+}
+
+.calendario-dia:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.calendario-dia-fora {
+  color: var(--ink-soft);
+}
+
+.calendario-dia-hoje .calendario-dia-numero {
+  background: var(--ink);
+  color: var(--paper-card);
+  border-radius: 999px;
+}
+
+.calendario-dia-selecionado {
+  border-color: var(--ink-soft);
+  background: var(--paper-deep);
+}
+
+.calendario-dia-numero {
+  font-size: 0.82rem;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.calendario-dia-valor {
+  font-size: 0.62rem;
+  color: var(--ink-soft);
+}
+
+.calendario-dia-humores {
+  display: flex;
+  gap: 2px;
+}
+
+.calendario-dia-pingo {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+}
+
+.dia-humores-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.dia-humor-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.85rem;
+}
+
+.dia-humor-pingo {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+/* ---------- Sequência de dias (streak) ---------- */
+.streak-badge {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.streak-numero {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.streak-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.streak-texto {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.streak-fita {
+  display: flex;
+  gap: 5px;
+}
+
+.streak-ponto {
+  width: 14px;
+  height: 14px;
+  border-radius: 5px;
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+}
+
+/* ---------- Resumo semanal ---------- */
+.semana-gasto {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.semana-valor {
+  font-size: 1.4rem;
+  font-weight: 500;
+}
+
+.semana-delta {
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.semana-comparativo {
+  margin: 2px 0 12px;
+}
+
+.semana-humor {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.85rem;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- Gráfico ---------- */
+.card-grafico {
+  padding-bottom: 12px;
+}
+
+.correlacao-valor {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.grafico-tooltip {
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.8rem;
+  box-shadow: var(--shadow-card);
+}
+
+.grafico-legenda-texto {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  margin: 10px 2px 0;
+  line-height: 1.5;
+}
