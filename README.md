@@ -39,6 +39,17 @@ Se o SMTP não estiver configurado, o envio de e-mail também é
 simulado via log em vez de falhar — outra decisão de manter o sistema
 funcional mesmo com peças de infraestrutura externa ausentes.
 
+## O que o sistema resolve, na prática
+
+- Orçamento mensal com alerta automático por e-mail quando o
+  ritmo de gasto ultrapassa a média em dias de humor baixo
+  registrado — não é um alerta de limite fixo, é um alerta
+  correlacional.
+- Calendário de gastos por dia, sobreposto ao histórico de humor,
+  pra visualização de padrão ao longo do tempo.
+- Exportação CSV pra quem quiser analisar fora do sistema (Excel,
+  Python, o que for).
+
 ## Stack
 
 - **FastAPI** (assíncrono) + **Uvicorn**
