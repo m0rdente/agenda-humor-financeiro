@@ -6,6 +6,39 @@ entre os dois — humor baixo leva você a gastar mais ou menos? E humor alto?
 Construído com FastAPI assíncrono + PostgreSQL + Alembic, pensado como projeto
 de portfólio com foco em modelagem de dados, segurança e testes automatizados.
 
+## Por que esse projeto existe
+
+A pergunta é simples: humor baixo leva a gastar mais, ou menos?
+E humor alto? A maioria das ferramentas de finanças pessoais trata
+gasto como evento puramente racional — categoria, valor, data — e
+ignora o estado emocional de quem gastou. Eu queria um sistema que
+registrasse os dois lados e deixasse a correlação aparecer nos dados,
+em vez de assumir a resposta de antemão.
+
+A decisão de modelagem que sustenta essa pergunta: apenas despesas
+variáveis pontuais entram na correlação com humor — despesas fixas
+ficam de fora. Gasto fixo (aluguel, assinatura) não é decisão do
+momento, então misturá-lo à análise diluiria o sinal que eu queria
+enxergar. Foi uma escolha deliberada de recorte, não uma omissão.
+
+## Onde deixei em aberto
+
+O endpoint `POST /orcamentos/{id}/verificar-alerta` foi construído
+para ser chamado por um job agendado (cron) depois de cada transação
+nova, ou periodicamente — mas o agendamento em si não está
+implementado no projeto. É uma decisão consciente de escopo: a lógica
+de "quando alertar" (aviso no percentual configurado, estouro nos
+100%, nunca duplicar o mesmo alerta no mesmo mês) está pronta e
+testada; o *disparo automático* dessa lógica dependeria de
+infraestrutura (Celery, cron do sistema, scheduler de cloud) que
+decidi não adicionar neste momento, para manter o projeto focado no
+que ele se propõe a provar: que o cruzamento humor×gasto é modelável
+e testável de ponta a ponta.
+
+Se o SMTP não estiver configurado, o envio de e-mail também é
+simulado via log em vez de falhar — outra decisão de manter o sistema
+funcional mesmo com peças de infraestrutura externa ausentes.
+
 ## Stack
 
 - **FastAPI** (assíncrono) + **Uvicorn**
